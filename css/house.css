@@ -1,0 +1,139 @@
+/* A house cut open: rooms on the left, the lift shaft on the right. The cabin is sticky, so the house moves past it. */
+.house{display:grid;grid-template-columns:minmax(0,1fr) 19rem}
+.rooms{min-width:0}
+.shaft{position:relative;background:var(--shaft);overflow:clip}
+/* Rails */
+.shaft::before,.shaft::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:#5e57d6}
+.shaft::before{left:1.35rem}.shaft::after{right:1.35rem}
+
+.cabin{position:sticky;top:calc(50svh - 13.5rem);z-index:2;width:15rem;height:27rem;margin:0 auto;display:grid;grid-template-rows:auto 1fr auto;
+  background:var(--lamp);border:10px solid #c9c6e6;border-radius:10px;color:var(--ink)}
+/* Its cable */
+.cabin::before{content:"";position:absolute;left:50%;bottom:100%;width:5px;height:300svh;margin-left:-2px;background:#8a84ea}
+.board{display:flex;justify-content:space-between;align-items:center;padding:.45rem .8rem;background:var(--ink);color:var(--lamp);font-family:var(--display);font-size:1.6rem;line-height:1}
+.bars{display:flex;align-items:flex-end;gap:4px;height:22px}
+.bars i{width:6px;background:currentColor;border-radius:1px;transition:opacity .25s}
+.bars i:nth-child(1){height:30%}.bars i:nth-child(2){height:53%}.bars i:nth-child(3){height:76%}.bars i:nth-child(4){height:100%}
+.offline .bars i{opacity:.22}
+.cat{align-self:end;justify-self:center;width:86%;display:block}
+.cat .lids,.cat .up{display:none}
+.paused .cat .lids{display:block}.paused .cat .eyes{display:none}
+.player{padding:.7rem .8rem .8rem;background:#fff}
+.state{font-size:.95rem;line-height:1.25;font-weight:600;min-height:2.5em;display:flex;align-items:center}
+.track{position:relative;height:12px;margin:.35rem 0 .7rem;border-radius:6px;background:#dcd9f0;overflow:hidden}
+.track b{position:absolute;inset:0 auto 0 0;background:#a29cf0}
+.track b+b{background:var(--indigo)}
+.keys{display:flex;gap:.7rem;justify-content:center}
+.key{width:3.1rem;height:3.1rem;padding:0;border:4px solid #c9c6e6;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.key:hover{border-color:var(--lamp)}
+.key:active{background:var(--lamp);border-color:var(--ink)}
+.key svg{width:1.35rem;height:1.35rem;fill:currentColor}
+.key .pl{display:none}.paused .key .pl{display:block}.paused .key .pa{display:none}
+
+/* Floors */
+.floor{position:relative;padding:clamp(4rem,9vh,7rem) clamp(1.25rem,5vw,5rem) 0;border-bottom:22px solid var(--slab)}
+/* Painted on the wall of the shaft, as on a landing; the cabin covers it when it stands there. */
+.mark{position:absolute;z-index:1;left:100%;top:0;bottom:0;width:19rem;pointer-events:none;border-bottom:22px solid var(--slab);bottom:-22px;font:400 9rem/1 var(--display);color:#443dbb;display:grid;place-items:center}
+h2{font-size:clamp(2.1rem,4.6vw,4.2rem);line-height:1.04;letter-spacing:-.01em;max-width:15ch}
+.say{max-width:36rem;margin-top:1.4rem;font-size:1.25rem;line-height:1.5}
+
+.top{padding-top:0;min-height:100svh;display:flex;flex-direction:column}
+.bar{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;padding:1.5rem 0}
+.bar a{padding:.35rem 0;text-decoration-color:transparent}
+.bar a:hover{text-decoration-color:currentColor}
+.bar .name{font-family:var(--display);font-size:1.35rem;margin-right:auto;text-decoration:none}
+.top h1{font-size:clamp(1.9rem,min(10.2vw,4.4rem),4.4rem);line-height:.99;letter-spacing:-.02em;margin-top:auto;text-wrap:pretty}
+.top .say{margin-top:2.4rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 1.8rem;align-items:center;margin:2.2rem 0 clamp(2.5rem,8vh,5rem)}
+.go{font:600 1.125rem/1.2 var(--text);color:#fff;background:var(--shaft);border:0;border-radius:8px;padding:1.05rem 1.5rem;cursor:pointer}
+.go:hover{background:var(--indigo)}
+.soon{max-width:20rem;line-height:1.35}
+
+.room{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,4vw,4rem);align-items:end}
+.room>.words{align-self:start;padding-bottom:clamp(3rem,8vh,6rem)}
+/* The phone stands on the floor. */
+.phone{display:block;width:clamp(14rem,24vw,21rem);height:auto;border:9px solid var(--ink);border-bottom:0;border-radius:2.7rem 2.7rem 0 0}
+.crop{overflow:hidden;height:min(43rem,86svh)}
+.crop .phone{height:auto}
+
+.net{background:#fff}
+dl{margin:2.6rem 0 0;display:grid;gap:1.5rem;max-width:36rem}
+dt{font-weight:700;font-size:1.25rem}
+dd{margin:.15rem 0 0}
+
+.read{background:var(--lamp)}
+.lines{list-style:none;margin:2.4rem 0 0 -.9rem;padding:0;max-width:40rem;font-size:1.3rem;line-height:1.4}
+.lines button{display:grid;grid-template-columns:4.6rem 1fr;gap:.2rem .8rem;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-radius:12px;padding:.7rem .9rem;cursor:pointer}
+.lines button:hover{background:#ffe399}
+.lines button[aria-current]{background:#fff}
+.lines time{font-variant-numeric:tabular-nums;font-weight:600}
+.lines b{font-weight:700}
+.lines span{grid-column:2}
+
+.look{background:var(--wall,#dcd9f8);transition:background .35s}
+.themes{border:0;margin:2.2rem 0 0;padding:0;display:grid;gap:.2rem;justify-items:start}
+.themes label{display:flex;align-items:center;gap:.9rem;padding:.55rem 0;font-size:1.35rem;cursor:pointer}
+.themes input{appearance:none;width:2rem;height:2rem;margin:0;border:5px solid #fff;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--ink);cursor:pointer;flex:none}
+.themes input:checked{border-width:0;box-shadow:0 0 0 3px var(--ink),0 0 0 8px var(--lamp)}
+.themes input:checked+span{font-weight:700}
+.stack{display:grid}
+.stack>*{grid-area:1/1;opacity:0;transition:opacity .3s}
+.stack>.on{opacity:1}
+
+.mail{background:#b9b3f3}
+.boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:2.6rem 0 clamp(3rem,8vh,6rem);padding:6px;background:var(--ink);border-radius:6px;max-width:64rem}
+.box{grid-column:span 2;background:#e9e7ff;padding:1rem 1.1rem 1.3rem;min-height:11rem}
+.box:nth-child(-n+2){grid-column:span 3}
+.box:first-child{background:var(--lamp)}
+/* The slot */
+.box::before{content:"";display:block;height:9px;border-radius:5px;background:var(--ink);margin:0 0 1.6rem;width:58%}
+.box h3{font-size:1.45rem;line-height:1.1}
+.box p{margin-top:.4rem;line-height:1.4}
+
+.cellar{background:var(--ink);color:#e9e7ff;border-bottom:0;padding-bottom:4rem;min-height:88svh}
+.cellar .mark{border:0;bottom:0}
+.cellar a:hover{text-decoration-color:var(--lamp)}
+.papers{list-style:none;margin:2.8rem 0 0;padding:0;display:grid;gap:1.7rem;max-width:40rem}
+.papers a{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.15}
+.papers p{margin-top:.35rem}
+.fine{margin-top:3.6rem;color:#b9b3f3;font-size:1rem}
+.cellar :focus-visible{outline-color:var(--lamp)}
+
+@media (max-width:75rem){
+  .house{grid-template-columns:minmax(0,1fr) 14.5rem}
+  .mark{width:14.5rem;font-size:7rem}
+  .cabin{width:12.2rem}
+  .shaft::before{left:.8rem}.shaft::after{right:.8rem}
+  }
+/* No room for a shaft: the cabin becomes the bar at the bottom, as the small player of the app. */
+@media (max-width:56rem){
+  .house{display:block}
+  .shaft{position:fixed;inset:auto 0 0;z-index:5;background:none;overflow:visible;padding:.6rem .6rem max(.6rem,env(safe-area-inset-bottom))}
+  .shaft::before,.shaft::after,.cabin::before{display:none}
+  .cabin{position:static;width:auto;max-width:34rem;height:auto;grid-template:"board cat player" auto/3.4rem 4rem minmax(0,1fr);border-width:5px;overflow:hidden}
+  .board{grid-area:board;flex-direction:column;justify-content:center;gap:.4rem;padding:.4rem;font-size:1.35rem}
+  .bars{height:16px;gap:3px}.bars i{width:4px}
+  .cat{grid-area:cat;width:3.8rem;height:4.4rem;align-self:end}
+  .player{grid-area:player;display:grid;grid-template-columns:1fr auto;gap:0 .6rem;align-items:center;padding:.45rem .55rem}
+  .state{font-size:.85rem;min-height:2.4em}.track{margin:.2rem 0;grid-row:2}.keys{grid-area:1/2/3/3;gap:.4rem}
+  .key{width:2.9rem;height:2.9rem;border-width:3px}
+  .floor{border-bottom-width:14px}
+  .mark{left:auto;right:1rem;top:1rem;bottom:auto;width:auto;border:0;font-size:3.4rem;color:inherit;opacity:.16}
+  .top .mark{display:none}
+  .cellar .mark{bottom:auto}
+  .cellar{padding-bottom:8.5rem;min-height:100svh}
+  .top{min-height:calc(100svh - 6.2rem)}
+  .room{grid-template-columns:1fr;justify-items:center}
+  .room>.words{padding-bottom:0;justify-self:stretch}
+  .crop{height:27rem;margin-top:1rem}
+  .phone,  .boxes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .box,.box:nth-child(-n+2){grid-column:span 1;min-height:9.5rem;padding:.9rem .8rem 1rem}
+  .box:first-child{grid-column:1/-1}
+  .box h3{font-size:clamp(.95rem,4.4vw,1.35rem)}
+}
+@media (max-width:22rem){.boxes{grid-template-columns:minmax(0,1fr)}.board{padding:.3rem}.cabin{grid-template-columns:2.8rem 3.2rem minmax(0,1fr)}.cat{width:3rem}.key{width:2.5rem;height:2.5rem}.keys{gap:.25rem}.player{padding:.45rem .4rem;gap:0 .35rem}}
+@media (max-width:26rem){.bar{gap:.9rem;font-size:1rem}.bar .name{flex-basis:100%}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Beside the shaft the title has less room than the window. */
+@media (min-width:56.01rem){.top h1{font-size:clamp(3.6rem,7.3vw,7.2rem)}}

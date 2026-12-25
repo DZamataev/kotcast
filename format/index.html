@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Формат файла .kotcast – Kotcast</title>
+<meta name="description" content="Описание открытого формата, в котором Kotcast сохраняет все данные.">
+<meta name="theme-color" content="#2b2691">
+<link rel="canonical" href="https://dzamataev.github.io/kotcast/format/">
+<link rel="icon" href="../img/icon-32.png"><link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/doc.css">
+</head>
+<body>
+<header class="lid"><nav aria-label="Разделы"><a class="home" href="../"><img src="../img/icon-180.png" alt="" width="40" height="40">Kotcast</a><a href="../support/">Поддержка</a><a href="../privacy/">Конфиденциальность</a><a href="../format/" aria-current=page>Формат файла</a></nav></header>
+<main><article>
+<h1>Формат файла .kotcast</h1>
+
+<p class="lead">В одном текстовом файле лежит всё, что вы накопили в приложении: подписки, история, очередь, сохранённые выпуски, заметки и расшифровки. Файл можно прочитать и создать своей программой.</p>
+<h2>Устройство</h2>
+<p>Это JSON Lines в UTF-8: в каждой строке один объект JSON, строки кончаются символом <code>\n</code>. Время внутри выпуска указано в секундах, даты в ISO 8601 по UTC. Поля без значения пропускаются. Программа должна пропускать незнакомые поля и строки с незнакомым <code>type</code>.</p>
+<pre><code>{"format":"kotcast","version":1,"createdAt":"2026-12-25T08:00:00.000Z"}
+{"type":"show","feed":"https://example.com/feed","title":"Точка сборки","isSubscribed":true}
+{"type":"episode","feed":"https://example.com/feed","guid":"42","title":"Зачем заводу очередь",
+ "audio":"https://example.com/42.mp3","listening":{"position":1998,"isFinished":false,"sessions":[]}}</code></pre>
+<p>Последний объект разбит на две строки только для чтения, в файле он занимает одну.</p>
+<h2>Первая строка</h2><p>Всегда заголовок с <code>format</code>, <code>version</code> и <code>createdAt</code>. Версия вырастет, если старые программы поймут новый файл неверно.</p>
+<h2>Настройки</h2><p>Строка с типом <code>settings</code>, не больше одной. Поля: <code>theme</code>, <code>rate</code>, <code>endRule</code>, <code>usesMobileData</code>, <code>loadsNewOverMobileData</code>, <code>audioLimit</code>, <code>showsCalendar</code>, <code>country</code>. Приложение берёт их, только если библиотека пуста.</p>
+<h2>Подкаст</h2><p>Тип <code>show</code>. Обязательны <code>feed</code>, адрес, по которому подкаст нашли впервые, и <code>title</code>. Остальные поля: <code>currentFeed</code>, <code>archiveFeed</code>, <code>addresses</code>, <code>author</code>, <code>summary</code>, <code>artwork</code>, <code>site</code>, <code>isSubscribed</code>, <code>endRule</code>, <code>autoDownload</code>, <code>speechLanguage</code>, <code>transcribesNew</code>.</p>
+<h2>Выпуск</h2><p>Тип <code>episode</code>. В файл попадают только выпуски, с которыми вы что-то делали. Обязательны <code>feed</code> подкаста, строка которого стоит раньше, а также <code>guid</code>, <code>title</code> и <code>audio</code>. Сведения о самом выпуске: <code>byteCount</code>, <code>mimeType</code>, <code>publishedAt</code>, <code>duration</code>, <code>artwork</code>, <code>description</code>, <code>chapters</code>, <code>chaptersFile</code>, <code>isGone</code>.</p>
+<h3>listening</h3><p>Обязательны <code>position</code>, <code>isFinished</code> и <code>sessions</code> с полями <code>startedAt</code>, <code>from</code>, <code>to</code>. Дополнительно <code>heard</code>, <code>flag</code>, <code>furthest</code>.</p>
+<h3>queue и savedAt</h3><p>Место в очереди, число задаёт только порядок. Дата, когда выпуск сохранили.</p>
+<h3>transcript</h3><p>Обязательны <code>language</code>, <code>model</code>, <code>madeAt</code> и <code>phrases</code> с полями <code>start</code>, <code>end</code>, <code>text</code>. У фразы может быть номер голоса <code>voice</code>, а имена голосов лежат в <code>voices</code>: <code>{"1":"Марк"}</code>.</p>
+<h3>notes</h3><p>Обязательны <code>text</code>, <code>start</code>, <code>end</code>, <code>createdAt</code>. Дополнительно <code>comment</code> и <code>voices</code>.</p>
+<h2>Как работает импорт</h2><p>Импорт только добавляет. Истории одного выпуска объединяются, место берётся из более позднего прослушивания. Расшифровка, которая уже есть, остаётся. Повторный импорт того же файла ничего не меняет.</p>
+<h2>Остальные форматы</h2>
+<ul><li>Подписки: OPML 2.0, экспорт и импорт.</li><li>История: CSV с запятой и UTF-8, экспорт и импорт. Для импорта нужны столбцы <code>feed_url</code>, <code>guid</code> и <code>audio_url</code>.</li><li>Расшифровки: WebVTT, отдельный файл на выпуск, только экспорт.</li><li>Заметки: Markdown, только экспорт.</li></ul>
+<p class="date">Версия формата 1, 25 декабря 2026 года.</p>
+</article></main>
+</body>
+</html>
