@@ -1,0 +1,31 @@
+/* One column of text and one phone at a time. Everything else stays out of the way. */
+body{background:#fff}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:center;padding:1.4rem 0}
+.bar .name{display:flex;align-items:center;gap:.7rem;margin-right:auto;font-weight:700;font-size:1.2rem;text-decoration:none}
+.bar img{width:2.4rem;height:2.4rem;border-radius:.6rem;display:block}
+.bar a:not(.name){text-decoration-color:transparent}.bar a:hover{text-decoration-color:currentColor}
+
+.part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20rem);gap:clamp(2rem,7vw,6rem);align-items:center;padding:clamp(3rem,8vw,6rem) 0}
+.part+.part{border-top:1px solid #e4e2f2}
+.part.first{padding-top:clamp(1.5rem,4vw,3rem)}
+h1,h2{font-family:var(--text);font-weight:700;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,5.6vw,4rem);line-height:1.08}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.15}
+.part p{max-width:33rem;margin-top:1.1rem}
+.part.first p{font-size:1.3rem;line-height:1.5}
+.part .soon{font-size:1.05rem!important;color:#5b5788}
+.part ul{max-width:33rem;margin:1.1rem 0 0;padding-left:1.2rem}.part li{margin:.5rem 0}.part li::marker{color:var(--indigo)}
+.shot{display:block;width:100%;height:auto;border:1px solid #dcdaea;border-radius:2.4rem}
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;padding:0 0 clamp(3rem,8vw,6rem);margin:0;list-style:none}
+.themes .shot{border-radius:1.6rem}.themes p{margin-top:.7rem;text-align:center}
+.lead{padding:clamp(3rem,8vw,6rem) 0 2.2rem;border-top:1px solid #e4e2f2}
+.lead p{max-width:33rem;margin-top:1.1rem}
+footer{border-top:1px solid #e4e2f2;padding:2rem 0 3rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;color:#5b5788;font-size:1rem}
+footer p{flex-basis:100%}
+@media (max-width:48rem){
+  .part{grid-template-columns:1fr}
+  .part .shot{max-width:17rem;margin:0 auto}
+  .themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:30rem){.bar .name{flex-basis:100%}}

@@ -1,26 +1,19 @@
-@font-face{font-family:"Dela Gothic One";src:url(../fonts/dela-gothic-one-cyrillic.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Dela Gothic One";src:url(../fonts/dela-gothic-one-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Golos Text";src:url(../fonts/golos-text-cyrillic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Golos Text";src:url(../fonts/golos-text-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
 
 :root{
-  --ink:#1b1840;      /* text, and the cat's darkness */
-  --shaft:#2b2691;    /* the lift shaft */
-  --indigo:#4a43cf;   /* links, sound that was heard */
-  --lamp:#ffd66f;     /* light in the cabin */
-  --lilac:#dcd9f8;    /* walls */
-  --nose:#ee977f;
-  --slab:#1b1840;
-  --display:"Dela Gothic One","Arial Black",sans-serif;
+  --ink:#1b1840;
+  --indigo:#4a43cf;
+  --lilac:#e4e2f2;
   --text:"Golos Text","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font:400 1.125rem/1.55 var(--text);color:var(--ink);background:var(--lilac);-webkit-font-smoothing:antialiased}
+body{margin:0;font:400 1.125rem/1.55 var(--text);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
 a:hover{text-decoration-color:var(--indigo)}
 :focus-visible{outline:4px solid var(--indigo);outline-offset:4px;border-radius:4px}
-h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
 p{margin:0}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:1rem;top:1rem;z-index:20;background:#fff;padding:.6rem 1rem}
