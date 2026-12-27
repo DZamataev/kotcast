@@ -17,28 +17,28 @@
 
 <p class="lead">Kotcast does not collect data about you. The app has no account, no ads and no analytics, and Kotcast has no server of its own that anything could be sent to.</p>
 <h2>What is kept on your iPhone</h2>
-<p>Subscriptions, the queue, listening history, notes, transcripts, downloaded episodes and settings are stored inside the app. A proxy password, if you enter one, is stored in the Keychain of this iPhone.</p>
+<p>Subscriptions, the queue, listening history, notes, transcripts, downloaded episodes and settings are stored inside the app. A proxy password, if you enter one, is stored in the Keychain of this iPhone. If you sign in to your own Audiobookshelf server, its key is kept there too. The password of the server is not stored.</p>
 <p>If you back up your iPhone, the library is part of your backup in iCloud or on your computer. Audio, covers and the speech model are left out.</p>
 <h2>Who the app connects to</h2>
 <p>Every server the app connects to sees an IP address and the technical name of the app. That is how the internet works. Beyond that:</p>
-<dl class="who"><div><dt>Podcast servers</dt><dd>Receive requests for the feed, covers, chapters and audio of the podcasts you open, play or download. Podcast authors may count downloads, also through third-party services. Kotcast has no control over their policies.</dd></div><div><dt>Apple</dt><dd>Receives the words you search for in the directories, the genre and the country, to show podcasts from Apple Podcasts.</dd></div><div><dt>Podcast Index</dt><dd>Receives the words you search for in the directories. It is an open podcast directory.</dd></div><div><dt>Hugging Face</dt><dd>The speech model is downloaded from here once, when you first ask for a transcript. No audio or text is sent there.</dd></div><div><dt>Your proxy</dt><dd>If you turn on a proxy in the settings, the app's requests go through it.</dd></div></dl>
+<dl class="who"><div><dt>Podcast servers</dt><dd>Receive requests for the feed, covers, chapters and audio of the podcasts you open, play or download. Podcast authors may count downloads, also through third-party services. Kotcast has no control over their policies.</dd></div><div><dt>Apple</dt><dd>Receives the words you search for in the directories, the genre and the country, to show podcasts from Apple Podcasts.</dd></div><div><dt>Podcast Index</dt><dd>Receives the words you search for in the directories. It is an open podcast directory.</dd></div><div><dt>Hugging Face</dt><dd>The speech model is downloaded from here once, when you first ask for a transcript. No audio or text is sent there.</dd></div><div><dt>Your Audiobookshelf server</dt><dd>If you sign in to one, it receives requests for its books, podcasts, covers and audio, the place where you stopped, how long you listened and a number that tells your devices apart. Nobody else gets this.</dd></div><div><dt>Your proxy</dt><dd>If you turn on a proxy in the settings, the app's requests go through it.</dd></div></dl>
 <p>Some podcasts are available only over unprotected HTTP. In that case your internet provider can see what you download.</p>
 <h2>Transcripts</h2>
 <p>Speech is recognized on the iPhone itself. Audio, text and the names you give to speakers do not leave the device unless you export them.</p>
 <h2>Export</h2>
-<p>A file is made only when you press export. You decide who gets it. Audio and proxy settings are not included.</p>
+<p>A file is made only when you press export. You decide who gets it. Audio, proxy settings and the sign-in to an Audiobookshelf server are not included.</p>
 <h2>Journal</h2>
 <p>You can turn on the log in the settings. It is off until you do. It keeps the names of servers, the model of your iPhone and what the app does: loading, playing, transcribing. It has no passwords, no private links and no text of episodes. It stays on your iPhone, and only you can send it.</p>
 <h2>Reports from Apple</h2>
 <p>If you use a beta version from TestFlight, Apple gives the developer crash reports, device information and your feedback. For the App Store version, reports arrive only if you allowed sharing with developers in the settings of your iPhone.</p>
 <h2>How to delete data</h2>
 <ul><li>Audio: Settings, then Storage and Clear cache.</li><li>One transcript or note: on its own page.</li><li>Everything: delete the app.</li></ul>
-<p>iOS may keep the proxy password in the Keychain after the app is deleted. To erase it, first turn off authentication in the proxy settings and save them.</p>
+<p>iOS may keep the proxy password in the Keychain after the app is deleted. To erase it, first turn off authentication in the proxy settings and save them. The key of an Audiobookshelf server is erased when you sign out on the “Server” page.</p>
 <h2>Children</h2>
 <p>Kotcast does not collect data about anyone, children included. The content of podcasts is up to their authors.</p>
 <h2>Changes and questions</h2>
 <p>If the app starts to treat data differently, this page changes together with the date below. Denis Zamataev is responsible for the app. You can <a href="https://github.com/DZamataev/kotcast/issues/new">ask a question on GitHub</a>; questions there are public, so please leave out personal details.</p>
-<p class="date">In effect from December 25, 2026.</p>
+<p class="date">In effect from December 27, 2026.</p>
 </article></main>
 </body>
 </html>
